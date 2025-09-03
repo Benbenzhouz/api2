@@ -40,14 +40,14 @@ namespace MoocWebApi.Controllers.Demo
            
         }
 
-        [HttpGet]
+        [HttpGet("{id}")]
         public async Task<TestDto> GetAsync(long id)
         {
             return await _testService.GetAsync(id);
         }
 
         [HttpGet]
-        public async Task<PagedResultDto<TestDto>> GetListAsync([FromQuery] FilterPagedResultRequestDto input)
+        public async Task<PagedResultDto<TestDto>> GetPageAsync([FromQuery] FilterPagedResultRequestDto input)
         {
             return await _testService.GetListAsync(input);
         }
@@ -65,7 +65,7 @@ namespace MoocWebApi.Controllers.Demo
             return await _testUpdateService.UpdateAsync(input.Id, input);
         }
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<bool> DeleteAsync(long id)
         {
             await _testDeleteService.DeleteAsync(id);
